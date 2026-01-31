@@ -1,0 +1,10 @@
+plugins {
+    id 'java-library'
+}
+
+description = 'Common utilities and exceptions'
+
+dependencies {
+    // Spring Context (for @Component)
+    api 'org.springframework:spring-context:6.1.0'
+}

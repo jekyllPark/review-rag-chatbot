@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: embedding-batch
+  main:
+    web-application-type: none
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/rag_db?useSSL=false&serverTimezone=UTC
+    username: rag_user
+    password: ragpassword
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+batch:
+  chunk-size: 500
+  chunk-overlap: 100
+  embedding-batch-size: 100
+  embedding-version: v1
+  max-retries: 3
+
+milvus:
+  host: localhost
+  port: 19530
+  collectionName: review_embeddings
+
+llm:
+  provider: ${LLM_PROVIDER:gemini}
+
+openai:
+  apiKey: ${OPENAI_API_KEY:}
+  embeddingModel: text-embedding-3-small
+  timeout: 30
+
+gemini:
+  apiKey:
+  embeddingModel: text-embedding-004
+  chatModel: gemini-1.5-flash
+  timeout: 30
+
+logging:
+  level:
+    com.curious.rag: DEBUG
+    org.springframework: INFO
